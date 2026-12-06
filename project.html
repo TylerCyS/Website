@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Honeypot Project | Tyler Duh</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page">
+    <header class="site-header">
+      <span class="site-name">Tyler Duh</span>
+      <nav aria-label="Main">
+        <a href="index.html">Back to portfolio</a>
+      </nav>
+    </header>
+
+    <main class="write-up" id="main" tabindex="-1">
+      <article>
+        <h1>Honeypot Project</h1>
+
+        <section>
+          <h2>Overview</h2>
+          <p>Set up a vulnerable Linux honeypot on Microsoft Azure using Cowrie. Collected JSON data over multiple days. Analyzed the data for interesting findings.</p>
+        </section>
+
+        <section>
+          <h2>Results</h2>
+          <p>512 Connections. 398 SSH login attempts.</p>
+          <p>Most common passwords: admin, admintelecom, 159753, toor, test, root, qwer1234, Password, p@ssword</p>
+          <h3 class="results-map-title">Source IP Geolocation</h3>
+            <figure class="results-map">
+              <img
+                src="source-ip-geolocation.png"
+                alt="World map showing the countries associated with source IP addresses observed by the Azure honeypot."
+              >
+            </figure>
+        </section>
+
+        
+        <section>
+          <h2>Interesting Findings</h2>
+          <p>One authentication attempt used username "systemd," password "Voidsetdownload.so". The password seemed to be a file name, which prompted me to look into it further. I discovered that identical credentials were used in a crypto mining malware. The login attempt may have been checking for previously infected computers. The same ip address also made 8 tcpip requests.</p>
+          <p>Multiple IP addresses used a somewhat uncommon password, admintelecom. They likely share a common password file.</p>
+        </section>
+      </article>
+    </main>
+
+  </div>
+</body>
+</html>
